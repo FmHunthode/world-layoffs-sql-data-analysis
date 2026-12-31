@@ -79,3 +79,10 @@ This report outlines the ten SQL exploratory data analysis (EDA) queries execute
 - Top 5 companies per year: Chained company_year and company_year_rank CTEs using DENSE_RANK() OVER (PARTITION BY years ORDER BY total_laid_off DESC), excluding null years and filtering to ranking <= 5.
 
 ![Top 5 companies per year](https://github.com/FmHunthode/world-layoffs-sql-data-analysis/blob/38fa53024405f3cedae16692d8ea3e602d8ddba6/Top%205%20companies%20per%20year.png)
+
+## File Structure
+
+- `README.md` - Project documentation (you’re here!)
+- `exploratory data analysis for layoffs.sql` - SQL script for EDA
+- `layoff staging data cleaning.sql` - SQL script for data cleaning
+- `layoffs.csv` - Dataset
