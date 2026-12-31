@@ -58,6 +58,8 @@ This report outlines the ten SQL exploratory data analysis (EDA) queries execute
 
 - Annual totals: Extracted YEAR(date) and summed total_laid_off, ordered by year descending to compare yearly layoff volume.
 
+![Annual totals](https://github.com/FmHunthode/world-layoffs-sql-data-analysis/blob/40f38326286afc5f5e2161d3ada2e02a9d77211d/Annual%20totals.png)
+
 - Monthly totals: Sliced YYYY-MM via SUBSTRING(date, 1, 7), filtered out nulls, and summed total_laid_off in chronological (ASC) order.
 
 - Cumulative rolling monthly total: Used a rolling_total CTE with SUM(total_off) OVER (ORDER BY month) to track running layoffs month over month.
