@@ -34,3 +34,12 @@ An exploratory analysis of global company layoffs using MySQL. This project focu
 1. Data Cleaning
 2. Exploratory Data Analysis
 
+## 1. Data Cleaning
+- Created staging tables.
+- Identified and removed duplicates using ROW_NUMBER().
+- Standardized company, industry and country names.
+- Converted text dates into SQL DATE format.
+- Handled NULL and blank values.
+- Removed records with insufficient layoff information.
+- Removed unnecessary columns.
+
