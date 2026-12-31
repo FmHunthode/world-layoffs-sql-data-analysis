@@ -43,3 +43,25 @@ An exploratory analysis of global company layoffs using MySQL. This project focu
 - Removed records with insufficient layoff information.
 - Removed unnecessary columns.
 
+## 2. Exploratory Data Analysis
+This report outlines the ten SQL exploratory data analysis (EDA) queries executed against the cleaned layoffs_staging2 table. Overall, the script moves from a full-table inspection to dimensional rollups (company, industry, country), time-series aggregations (year, month, and cumulative rolling totals), and ranked yearly leaderboards (top five companies per year).
+#### Breakdown of Queries Executed
+Full dataset inspection: Ran SELECT * on layoffs_staging2 to verify the cleaned table structure and confirm records were ready for analysis.
+
+Company-level totals: Aggregated SUM(total_laid_off) by company and sorted descending to surface the largest cumulative workforce reductions.
+
+Observation window: Checked MIN(date) and MAX(date) to establish the exact start and end dates covered by the dataset.
+
+Industry-level totals: Grouped SUM(total_laid_off) by industry (descending) to identify which sectors absorbed the heaviest layoffs.
+
+Country-level totals: Grouped SUM(total_laid_off) by country (descending) to compare geographic impact.
+
+Annual totals: Extracted YEAR(date) and summed total_laid_off, ordered by year descending to compare yearly layoff volume.
+
+Monthly totals: Sliced YYYY-MM via SUBSTRING(date, 1, 7), filtered out nulls, and summed total_laid_off in chronological (ASC) order.
+
+Cumulative rolling monthly total: Used a rolling_total CTE with SUM(total_off) OVER (ORDER BY month) to track running layoffs month over month.
+
+Company-by-year breakdown: Grouped SUM(total_laid_off) by both company and YEAR(date) (ordered by total descending) to separate single-year spikes from multi-year totals.
+
+Top 5 companies per year: Chained company_year and company_year_rank CTEs using DENSE_RANK() OVER (PARTITION BY years ORDER BY total_laid_off DESC), excluding null years and filtering to ranking <= 5.
