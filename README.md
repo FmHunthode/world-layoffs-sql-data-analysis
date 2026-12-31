@@ -3,7 +3,7 @@ An exploratory analysis of global company layoffs using MySQL. This project focu
 ## Project Structure
 This Project is divided into 2 parts
 
-##Objectives
+## Objectives
 - Clean and prepare raw layoffs data.
 - Identify duplicate and missing records.
 - Analyse layoffs across different dimensions.
